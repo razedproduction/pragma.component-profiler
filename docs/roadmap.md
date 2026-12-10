@@ -13,14 +13,14 @@ that ship the instrumentation it reads; work on a milestone starts when they are
 | P1 | 0.1.0 | Renderer scopes and counters, timeline, Chrome trace, `tracing` / `puffin` | renderer M1 | 📋 |
 | P2 | 0.2.0 | Replay benchmarks and gate, hitch capture | renderer M2 (recording), M8 (stable stream API) | 📋 |
 | P3 | 0.3.0 | GPU timings per pass on the timeline | renderer M8 | 📋 |
-| P4 | 0.4.0 | Other components' scopes; editor panel and overlay | core, ECS, Continuum, editor, UI (design §9) | 📋 |
+| P4 | 0.4.0 | Other components' scopes; editor panel and overlay | core, ECS, Physis, editor, UI (design §9) | 📋 |
 | — | 1.0.0 | API review, stable profile format | — | 📋 |
 
 ## M0 — Design (0.0.1)
 
 - [x] Design moved from the renderer ([design](design.md), DECISIONS #1–#5)
 - [x] Instrumentation asked from the renderer accepted there (renderer DECISIONS #52)
-- [ ] Instrumentation asked from core, ECS, Continuum, audio, assets (design §9)
+- [ ] Instrumentation asked from core, ECS, Physis, audio, assets (design §9)
 - [ ] Workspace skeleton: `pragma_profiler`, toolchain, lints, `deny.toml`, CI against the renderer
 
 ## P1 — Renderer timeline (0.1.0)
@@ -45,6 +45,6 @@ that ship the instrumentation it reads; work on a milestone starts when they are
 
 ## P4 — The whole engine (0.4.0)
 
-- [ ] Sources: core pool and frame graph, ECS systems, Continuum's step, audio, as each exposes them
+- [ ] Sources: core pool and frame graph, ECS systems, Physis's step, audio, as each exposes them
 - [ ] Editor panel (timeline, flame graph, counters, comparison of two profiles); in-game overlay
 - [ ] Replay benchmarks for other components that offer recording and replay

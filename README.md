@@ -1,11 +1,13 @@
-# pragma.plugins-profiler
+# Kairos
 
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 
-**pragma.plugins-profiler** is a pure-Rust profiler plugin for the pragma engine. It collects
-stable-named scopes, counters and GPU timings from the pragma components into one timeline, shows
-and exports them, and makes profiles comparable between builds by profiling **deterministic
-replays** instead of live sessions.
+**Kairos** (repository `pragma.plugins-profiler`) is a pure-Rust profiler plugin for the pragma
+engine, built on **Moment Replay**: any slow frame is captured with its inputs and replayed
+exactly, as many times as you need to measure it. It collects stable-named scopes, counters and
+GPU timings from the pragma components into one timeline, shows and exports them, and makes
+profiles comparable between builds by profiling **deterministic replays** instead of live
+sessions.
 
 ## Place in the pragma ecosystem
 
@@ -23,7 +25,7 @@ pragma asset component.
 | [pragma.core](https://github.com/razedproduction/pragma.core) | Runs as tasks of the core's pool and executor, no own threads; pool task and frame-graph scopes (asked from the core, design §9) |
 | [pragma.component-rhi](https://github.com/razedproduction/pragma.component-rhi) | Submission and present timings, through the renderer |
 | [pragma.component-ecs](https://github.com/razedproduction/pragma.component-ecs) | System scopes (asked from the ECS, design §9) |
-| [Continuum — pragma.component-physics](https://github.com/razedproduction/pragma.component-physics) | Step and stage timings from `PhysicsFrame` (design §9) |
+| [Physis — pragma.component-physics](https://github.com/razedproduction/pragma.component-physics) | Step and stage timings from `PhysicsFrame` (design §9) |
 | [pragma.component-assets](https://github.com/razedproduction/pragma.component-assets) | Plugin loading; profile captures as files |
 | [pragma.component-editor](https://github.com/razedproduction/pragma.component-editor) | Profiler panel: timeline, flame graph, counters, comparison of two profiles |
 | [pragma.component-ui](https://github.com/razedproduction/pragma.component-ui) | In-game overlay (frame time, top scopes) |
@@ -39,6 +41,11 @@ with the renderer's M1, which ships the scopes and counters this plugin reads (s
 [roadmap](docs/roadmap.md)).
 
 ## Design at a glance
+
+**Moment Replay** (DECISIONS #6) is the name of the approach. Kairos (Greek καιρός) is the
+decisive moment, as opposed to χρόνος, time that simply flows: the plugin catches the moment a
+frame went wrong and returns to it. Because a pragma frame is a function of its recorded inputs,
+a captured moment replays bit for bit, on any build, as often as needed.
 
 - **One timeline for the engine.** Scopes from every component that exposes them, by thread and
   by frame, with stable names that make profiles diffable across versions.

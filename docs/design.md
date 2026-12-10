@@ -32,7 +32,7 @@ network profiling.
 | Replay benchmarks and their gate; bisecting by replay | renderer recording and replay (renderer M2, stream API M8) | P2 |
 | Hitch capture | renderer capture stream API | P2 |
 | GPU times per pass on the timeline | renderer `FrameReport` (renderer M8) | P3 |
-| Scopes of the core's pool and frame graph, ECS systems, Continuum's step, audio | each component's public instrumentation (§9) | P4 |
+| Scopes of the core's pool and frame graph, ECS systems, Physis's step, audio | each component's public instrumentation (§9) | P4 |
 | Profiler panel in the editor, in-game overlay | editor, UI components | P4 |
 
 ## 2. Data model
@@ -109,7 +109,7 @@ Instrumentation only — names, counters, timings, recording — never control:
 | pragma.component-renderer | `ProfileSink` with stable scope names; `FrameReport` counters; GPU timings per pass; capture stream API (write, read, cut a frame range) | accepted (renderer DECISIONS #52): scopes and counters M1, recording M2, GPU timings and stable stream API M8 |
 | pragma.core | Scopes of pool tasks and frame-graph nodes, with stable names where the graph has them | to ask |
 | pragma.component-ecs | Scopes per system and per schedule stage | to ask |
-| Continuum (pragma.component-physics) | Step and stage timings, counters (contacts, islands, solver iterations) from `PhysicsFrame`; recording and replay for replay benchmarks | to ask |
+| Physis (pragma.component-physics) | Step and stage timings, counters (contacts, islands, solver iterations) from `PhysicsFrame`; recording and replay for replay benchmarks | to ask |
 | pragma.component-audio | Mixer and stream timings | to ask |
 | pragma.component-assets | Plugin loading; load and decode timings | to ask |
 

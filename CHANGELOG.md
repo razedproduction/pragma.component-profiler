@@ -5,6 +5,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Public name **Kairos** (Greek καιρός, "the decisive moment"); the approach is named **Moment
+  Replay**; the physics engine is now named Physis (formerly Continuum) (DECISIONS #6).
+
 ### Added
 
 - Design moved from the renderer (pragma.component-renderer, renderer DECISIONS #52, superseding
