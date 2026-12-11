@@ -1,3 +1,8 @@
+<p align=center>
+<img width="200" alt="KairosAsset-25@4 167x" src="https://github.com/user-attachments/assets/928e0371-c7d1-4aac-a6d9-59e969e50e1e" />
+</p>
+
+
 # Kairos
 
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
