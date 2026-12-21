@@ -6,11 +6,12 @@ before changing anything. A change of direction is a new entry in `DECISIONS.md`
 
 ## Rules
 
-1. **Public APIs of the pragma components only.** No private hooks, no forks. If a component does
-   not expose what the profiler needs (a scope, a counter, a timing), open an issue in that
-   component asking for it as instrumentation (design §9). Do not work around the gap here.
-2. **Listen, never steer.** Nothing the plugin does may change a component's result: sinks return
-   nothing, the plugin's clock is never read by a component, and golden hashes must stay the same
+1. **Lowest layer.** Depend on pragma.core only, never on another component (DECISIONS #7).
+   Components emit through this crate's public contract; if one does not emit what the profiler
+   needs (a scope, a counter, a timing), open an issue in that component asking for it as
+   instrumentation (design §9). Do not work around the gap here.
+2. **Listen, never steer.** Nothing the profiler does may change a component's result: sinks return
+   nothing, the profiler's clock is never read by a component, and golden hashes must stay the same
    with the profiler attached (DECISIONS #3).
 3. **Bounded cost.** No allocation per event, fixed memory per thread, the per-event budget checked
    by a benchmark.
